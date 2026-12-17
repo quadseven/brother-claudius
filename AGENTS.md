@@ -228,8 +228,6 @@ When a pitfall costs a retry or a wrong turn, add one line under `## Pitfalls` b
 <!-- END fleet-rules -->
 
 
-# Brother Claudius
-
 A Claude Code plugin, `vow-of-silence`: while it is enabled, Claude does the full work through tool calls and emits no assistant chat text. The repo also holds the landing page.
 
 ## Layout
@@ -254,11 +252,11 @@ python3 -m unittest discover -s tests -v
 
 `.loom/validation.conf` and CI write `python`. Use `python3` on a host with no `python`.
 
-## Required checks
+## Checks
 
-The ruleset requires a PR and `Grug - Chief`. Also on each PR, and bound by the merge gate below: `Validate plugin contracts`, `leak-scan / Scan diff and PR/issue text for private identifiers`, `Grug - Elder`, `Grug - Guard` and CodeQL.
+The main branch requires a PR and `Grug - Chief`. Check the current rules with `gh api repos/quadseven/brother-claudius/rules/branches/main`. Review these checks when present: `Validate plugin contracts`, `leak-scan / Scan diff and PR/issue text for private identifiers`, `Grug - Elder`, `Grug - Guard` and CodeQL.
 
-## Repo traps
+## Traps
 
 - The vow fails closed. A missing, null or malformed final message blocks the stop in `enforce-silence.sh`, with or without `jq`. Only a verified empty message allows it.
 - No chat phrase lifts the vow. Users leave it by disabling the plugin. `test_chat_phrase_does_not_disable_reinjection` holds this.
@@ -266,11 +264,15 @@ The ruleset requires a PR and `Grug - Chief`. Also on each PR, and bound by the 
 - `pages.yml` has no top-level `concurrency` block on purpose: the reusable already takes the `pages` group, and a caller-level block on that group deadlocks the deploy.
 - `cloister/` and `design.md` are gitignored local files. Do not commit them.
 
-## Shipping
+## Deploy
 
 - A push to `main` deploys the repo root to GitHub Pages at the `CNAME` domain. Every tracked file is served, `AGENTS.md` included.
 - Plugin users install from this repo through the Claude Code marketplace, so `main` is the release. `.claude-plugin/plugin.json` and `marketplace.json` each carry a version; change both together.
 - `sync.public-repo-docs` opens a PR when the text above the marker in `AGENTS.md` or `CLAUDE.md` drifts from the shared template. It never touches text below the marker.
+
+## Ownership
+
+Plugin maintainers own the hooks, output style and release manifests. Landing page changes belong with the static site and its browser contracts. Edit local guidance below the managed fleet rules. Shared guidance comes from the sync workflow.
 
 ## Notes on the shared section
 
@@ -282,4 +284,4 @@ The section `How work moves here` above is synced. These lines are where this re
 
 ## Pitfalls
 
-One line per trap that cost an agent a retry or a wrong turn: the trap, the symptom, the fix. Add a regression test or check where code can catch it.
+The synced header already supplies the page title. A second H1 below the sync marker breaks the outline. Keep the local introduction as a paragraph and run `python3 -m unittest discover -s tests -p test_agent_docs.py` after a sync.

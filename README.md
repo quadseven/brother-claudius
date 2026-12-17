@@ -12,6 +12,10 @@
   # restart Claude Code (or /clear) once, and the Rule is upon you —
   # chat remains fully silent until the plugin is disabled.
 
+  # the stop hook needs jq or python3 to verify an empty message.
+  # if neither is available, the hook blocks completion.
+  # disable the plugin to restore chat replies.
+
   [nods]
 
   ( he will say nothing more. brotherclaudi.us )
